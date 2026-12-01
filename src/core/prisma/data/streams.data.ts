@@ -11,7 +11,7 @@ export const STREAMS = {
         'Рыбалка и охота в Minecraft: собираем лут',
         'Крафтим уникальные предметы в Minecraft'
     ],
-    'grand-theft-auto-v': [
+    grandTheftAutoV: [
         'Проходим GTA 5 на 100%',
         'Гонки и трюки в GTA Online',
         'Сюжетка GTA 5: снова в деле!',
@@ -35,7 +35,7 @@ export const STREAMS = {
         'Исследуем огромные карты Rust',
         'Выживаем в жестоких условиях Rust'
     ],
-    'cyberpunk-2077': [
+    cyberpunk2077: [
         'Исследуем Найт-Сити в Cyberpunk 2077',
         'Проходим сюжетные квесты Cyberpunk',
         'Моддинг и кастомизация в Cyberpunk',
@@ -47,7 +47,7 @@ export const STREAMS = {
         'Делаем побочные квесты Cyberpunk 2077',
         'Обзор обновлений и дополнений к игре'
     ],
-    'just-chatting': [
+    justChatting: [
         'Общаемся с подписчиками!',
         'Ответы на вопросы: задавайте любые!',
         'Чилл-стрим: болтаем обо всем',
@@ -59,7 +59,7 @@ export const STREAMS = {
         'Рассуждаем о будущем технологий',
         'Тренды в игровой индустрии: обсуждаем'
     ],
-    'red-dead-redemption-2': [
+    redDeadRedemption2: [
         'Приключения в мире Red Dead Redemption 2',
         'Проходим сюжет RDR2: Дикий Запад зовет',
         'Охота и выживание в RDR2',
@@ -95,7 +95,7 @@ export const STREAMS = {
         'Обзор нового боевого пропуска Fortnite',
         'Тренируемся в строительстве и стрельбе'
     ],
-    'counter-strike': [
+    counterStrike: [
         'Герои Counter-Strike: стратегия и тактика',
         'Лучшие моменты в CS:GO',
         'Участвуем в турнирах по CS:GO',
@@ -119,7 +119,7 @@ export const STREAMS = {
         'Секреты эффективного дебага',
         'Обзор современных фреймворков для веба'
     ],
-    'dota-2': [
+    dota2: [
         'Проходим Dota 2: секреты победы',
         'Обзор героев Dota 2: выбираем свою стратегию',
         'Готовимся к турниру по Dota 2',
@@ -131,7 +131,7 @@ export const STREAMS = {
         'Играем за керри: выигрываем матчи',
         'Секреты победы в командных боях'
     ],
-    'brawl-stars': [
+    brawlStars: [
         'Стримим Brawl Stars: лучшие бравлеры!',
         'Советы по игре в Brawl Stars',
         'Участвуем в событиях Brawl Stars',
@@ -143,7 +143,7 @@ export const STREAMS = {
         'Открываем новые скины и награды',
         'Секреты прокачки бравлеров'
     ],
-    'clash-royale': [
+    clashRoyale: [
         'Битвы в Clash Royale: стратегии и тактики',
         'Проходим турниры Clash Royale',
         'Обзор карт в Clash Royale',
@@ -167,7 +167,7 @@ export const STREAMS = {
         'Чилл-аут стрим: слушаем расслабляющую музыку',
         'Интерактивный плейлист: выбирайте треки'
     ],
-    'call-of-duty': [
+    callOfDuty: [
         'Готовимся к битве в Call of Duty',
         'Сюжетные миссии Call of Duty: проходим вместе',
         'Лучшие моменты из Call of Duty',
@@ -179,7 +179,7 @@ export const STREAMS = {
         'Проходим режим зомби в Call of Duty',
         'Обзор нового боевого пропуска Call of Duty'
     ],
-    'world-of-tanks': [
+    worldOfTanks: [
         'Битвы в World of Tanks: тактики и стратегии',
         'Лучшие танки в World of Tanks',
         'Проходим квесты в World of Tanks',
@@ -191,7 +191,7 @@ export const STREAMS = {
         'Открываем редкие танки и достижения',
         'Секреты захвата ключевых точек в боях'
     ],
-    'league-of-legends': [
+    leagueOfLegends: [
         'Герои League of Legends: изучаем стратегии',
         'Обзор новых обновлений в LoL',
         'Соревнуемся в League of Legends',
