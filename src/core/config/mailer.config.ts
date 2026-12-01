@@ -13,7 +13,7 @@ export function getMailerConfig(configService: ConfigService): MailerOptions {
             }
         },
         defaults: {
-            from: `"TestStream" ${configService.getOrThrow<string>('MAIL_LOGIN')}`
+                from: `"TestStream" <noreply@teststreamcourse.ru>`
         }
     }
 }
