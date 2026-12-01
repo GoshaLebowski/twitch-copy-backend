@@ -66,7 +66,7 @@ export class IngressService {
 
         if (result.count === 0) {
             throw new BadRequestException(
-                `Вы не можете создать ключ, это проект для теста`
+                `Вы не можете создать ключ, этот проект для портфолио`
             )
         }
 
