@@ -1,6 +1,7 @@
 import { ValidationPipe } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { RedisStore } from 'connect-redis'
 import * as cookieParser from 'cookie-parser'
 import * as session from 'express-session'
@@ -13,17 +14,11 @@ import { parseBoolean } from '@/src/shared/utils/parse-boolean.util'
 import { CoreModule } from './core/core.module'
 
 async function bootstrap() {
-    // const httpsOptions = {
-    //     key: fs.readFileSync(
-    //         path.resolve(__dirname, '../cert/127.0.0.1-key.pem')
-    //     ),
-    //     cert: fs.readFileSync(path.resolve(__dirname, '../cert/127.0.0.1.pem'))
-    // }
-
-    const app = await NestFactory.create(CoreModule, {
-        // httpsOptions,
+    const app = await NestFactory.create<NestExpressApplication>(CoreModule, {
         rawBody: true
     })
+
+    app.set('trust proxy', 1)
 
     const config = app.get(ConfigService)
     const redis = app.get(RedisService)
