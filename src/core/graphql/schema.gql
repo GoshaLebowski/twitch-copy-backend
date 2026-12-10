@@ -74,6 +74,7 @@ input CreatePlanInput {
 input CreateUserInput {
   email: String!
   password: String!
+  turnstileToken: String!
   username: String!
 }
 
@@ -135,6 +136,7 @@ input LoginInput {
   login: String!
   password: String!
   pin: String
+  turnstileToken: String!
 }
 
 type MakePaymentModel {

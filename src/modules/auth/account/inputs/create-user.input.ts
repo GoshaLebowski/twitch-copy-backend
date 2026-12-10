@@ -26,4 +26,9 @@ export class CreateUserInput {
     @IsNotEmpty()
     @MinLength(8)
     password: string
+
+    @Field()
+    @IsString()
+    @IsNotEmpty()
+    turnstileToken: string
 }

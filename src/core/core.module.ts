@@ -2,7 +2,9 @@ import { ApolloDriver } from '@nestjs/apollo'
 import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { GraphQLModule } from '@nestjs/graphql'
+import { TurnstileModule } from 'nest-cloudflare-turnstile'
 
+import { getCloudflareConfig } from '@/src/core/config/cloudflare.config'
 import { getGraphQLConfig } from '@/src/core/config/graphql.config'
 import { getLiveKitConfig } from '@/src/core/config/livekit.config'
 import { getStripeConfig } from '@/src/core/config/stripe.config'
@@ -55,6 +57,11 @@ import { RedisModule } from './redis/redis.module'
         StripeModule.registerAsync({
             imports: [ConfigModule],
             useFactory: getStripeConfig,
+            inject: [ConfigService]
+        }),
+        TurnstileModule.forRootAsync({
+            imports: [ConfigModule],
+            useFactory: getCloudflareConfig,
             inject: [ConfigService]
         }),
         PrismaModule,

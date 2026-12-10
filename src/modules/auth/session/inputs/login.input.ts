@@ -25,4 +25,9 @@ export class LoginInput {
     @IsOptional()
     @Length(6, 6)
     pin?: string
+
+    @Field()
+    @IsString()
+    @IsNotEmpty()
+    turnstileToken: string
 }

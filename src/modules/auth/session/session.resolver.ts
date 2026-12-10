@@ -8,6 +8,7 @@ import { UserAgent } from '@/src/shared/decorators/user-agent.decorators'
 import type { GqlContext } from '@/src/shared/types/gql-context.types'
 
 import { SessionModel } from './models/session.model'
+import {TurnstileCaptcha} from "nest-cloudflare-turnstile";
 
 @Resolver('Session')
 export class SessionResolver {
@@ -25,6 +26,7 @@ export class SessionResolver {
         return this.sessionService.findCurrent(req)
     }
 
+    @TurnstileCaptcha()
     @Mutation(() => AuthModel, { name: 'loginUser' })
     public async login(
         @Context() { req }: GqlContext,
