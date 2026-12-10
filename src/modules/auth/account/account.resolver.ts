@@ -1,5 +1,6 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import type { User } from '@prisma/generated'
+import { TurnstileCaptcha } from 'nest-cloudflare-turnstile'
 
 import { ChangeEmailInput } from '@/src/modules/auth/account/inputs/change-email.input'
 import { ChangePasswordInput } from '@/src/modules/auth/account/inputs/change-password.input'
@@ -20,6 +21,7 @@ export class AccountResolver {
         return this.accountService.me(id)
     }
 
+    @TurnstileCaptcha()
     @Mutation(() => Boolean, { name: 'createUser' })
     public async create(@Args('data') input: CreateUserInput) {
         return this.accountService.create(input)

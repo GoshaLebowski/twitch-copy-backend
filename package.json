@@ -53,6 +53,7 @@
         "i18n-iso-countries": "^7.13.0",
         "ioredis": "^5.4.2",
         "livekit-server-sdk": "1.2.7",
+        "nest-cloudflare-turnstile": "^1.2.0",
         "nestjs-telegraf": "^2.9.1",
         "otpauth": "^9.3.6",
         "prisma": "^6.2.1",

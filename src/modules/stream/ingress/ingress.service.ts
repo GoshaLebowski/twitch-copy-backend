@@ -11,6 +11,7 @@ import { PrismaService } from '@/src/core/prisma/prisma.service'
 
 import { LivekitService } from '../../libs/livekit/livekit.service'
 
+
 @Injectable()
 export class IngressService {
     public constructor(
@@ -19,6 +20,19 @@ export class IngressService {
     ) {}
 
     public async create(user: User, ingressType: IngressInput) {
+        const allowedStream = await this.prismaService.stream.findFirst({
+            where: {
+                userId: user.id,
+                user: { username: 'lebowski' }
+            }
+        })
+
+        if (!allowedStream) {
+            throw new BadRequestException(
+                'Вы не можете создать ключ, этот проект для портфолио'
+            )
+        }
+
         await this.resetIngresses(user)
 
         const options: CreateIngressOptions = {
@@ -50,25 +64,14 @@ export class IngressService {
             throw new BadRequestException('Не удалось создать входной поток')
         }
 
-        const result = await this.prismaService.stream.updateMany({
-            where: {
-                userId: user.id,
-                user: {
-                    username: 'lebowski'
-                }
-            },
+        await this.prismaService.stream.update({
+            where: { id: allowedStream.id },
             data: {
                 ingressId: ingress.ingressId,
                 serverUrl: ingress.url,
                 streamKey: ingress.streamKey
             }
         })
-
-        if (result.count === 0) {
-            throw new BadRequestException(
-                `Вы не можете создать ключ, этот проект для портфолио`
-            )
-        }
 
         return true
     }
